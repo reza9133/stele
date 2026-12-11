@@ -1,0 +1,397 @@
+{
+  "ctor": {
+    "params": [],
+    "kwparams": {}
+  },
+  "methods": {
+    "appeal_case": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "case_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "create_charter": {
+      "params": [
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "title_text",
+          "string"
+        ],
+        [
+          "preamble_text",
+          "string"
+        ],
+        [
+          "article_texts",
+          [
+            {
+              "$rep": "string"
+            }
+          ]
+        ],
+        [
+          "filing_bond_wei",
+          "int"
+        ],
+        [
+          "appeal_bond_wei",
+          "int"
+        ],
+        [
+          "reply_window",
+          "int"
+        ],
+        [
+          "appeal_window",
+          "int"
+        ],
+        [
+          "probation_strikes",
+          "int"
+        ],
+        [
+          "suspension_strikes",
+          "int"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "string",
+      "payable": false
+    },
+    "deposit_credit": {
+      "params": [],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "int",
+      "payable": true
+    },
+    "file_case": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "case_id",
+          "string"
+        ],
+        [
+          "respondent_text",
+          "string"
+        ],
+        [
+          "invoked_articles",
+          [
+            {
+              "$rep": "int"
+            }
+          ]
+        ],
+        [
+          "question_text",
+          "string"
+        ],
+        [
+          "facts_text",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "string",
+      "payable": false
+    },
+    "finalize_case": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "case_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "get_accounting": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_available_credit": {
+      "params": [
+        [
+          "owner_text",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "int"
+    },
+    "get_case": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "case_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_charter": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_charter_count": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "int"
+    },
+    "get_info": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_precedents": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "invoked_articles",
+          [
+            {
+              "$rep": "int"
+            }
+          ]
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_standing": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "owner_text",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "lint_charter": {
+      "params": [
+        [
+          "charter_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "list_cases": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "offset",
+          "int"
+        ],
+        [
+          "limit",
+          "int"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "list_charters": {
+      "params": [
+        [
+          "offset",
+          "int"
+        ],
+        [
+          "limit",
+          "int"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "reply_to_case": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "case_id",
+          "string"
+        ],
+        [
+          "stance",
+          "string"
+        ],
+        [
+          "reply_text",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "rule_appeal": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "case_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "rule_case": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "case_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "withdraw_case": {
+      "params": [
+        [
+          "founder_text",
+          "string"
+        ],
+        [
+          "charter_id",
+          "string"
+        ],
+        [
+          "case_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "withdraw_credit": {
+      "params": [],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    }
+  }
+}
