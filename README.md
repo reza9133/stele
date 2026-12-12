@@ -139,6 +139,8 @@ GENVM_VERSION=v0.6.0-rc16 python -m pytest tests/direct -q
   swapped appeal rights, inverted coherence check, off-by-one reversal threshold, missing budget
   check, transfer before state update, and others) were each caught. Reproduce with
   `python scripts/mutation_check.py`.
+web/                            static frontend (five pages, docs, demo video), built with `npm run build`
+.github/workflows/pages.yml     optional GitHub Pages deploy of web/dist
 * `tests/direct/test_live_runner_rehearsal.py` runs the real `scripts/live_e2e.py` Scenario
   against the real contract through a simulated chain, so the runner itself is debugged before it
   ever spends real time on Studionet.
@@ -175,3 +177,13 @@ docs/DEPLOYMENT.md              funding, timings, troubleshooting
 artifacts/stele.abi.json        tracked ABI (preflight fails if it drifts)
 reports/                        live reports are written here
 ```
+
+## Web frontend (`web/`)
+
+Live contract on Studionet: [`0x4a385CF6A6d6c8b017ee524D08F2e3ff0240c70e`](https://explorer-studio.genlayer.com/address/0x4a385CF6A6d6c8b017ee524D08F2e3ff0240c70e). The address is the `ADDR` constant in `web/src/app.js`; change it there after a redeploy.
+
+```bash
+cd web && npm install && npm run build   # static site in web/dist (generated, safe to delete)
+```
+
+Hosting: Cloudflare Pages (Git integration) with root directory `web`, build command `npm run build`, output directory `dist`, variable `NODE_VERSION=20`. Or GitHub Pages: Settings, Pages, Source: GitHub Actions. Any static host works.

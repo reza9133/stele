@@ -80,3 +80,7 @@ Give users `file_case` / `reply_to_case` / `rule_case` flows, and read
 needs `fees` on Studio v0.123: with `genlayer-js`, call
 `client.estimateTransactionFees({ executionBudgetPerRound: ... })` for lifecycle writes and
 `client.estimateTransactionFeesForWrite(...)` for `withdraw_credit`.
+
+## Frontend
+
+After deploying, put the new address into `ADDR` in `web/src/app.js`, run `npm run build` in `web/`, and publish `web/dist`. The site discovers wallets with EIP-6963 and asks the wallet to switch to Studionet (chain ID 61999).
